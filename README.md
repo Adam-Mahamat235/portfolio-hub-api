@@ -110,8 +110,6 @@ npm install
 
 ## Travailler à deux avec Git
 
-Première fois sur GitHub en équipe ? Lire **[GUIDE-GIT.md](GUIDE-GIT.md)** (pas à pas).
-
 Une branche par personne : `adam` et `pape-maguette`. On ne travaille pas directement sur `main` :
 le travail terminé y est regroupé par une *Pull Request* sur GitHub.
 
