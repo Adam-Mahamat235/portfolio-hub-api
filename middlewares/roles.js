@@ -2,8 +2,15 @@
 // Rôle : autoriser seulement certains rôles sur une route
 // Responsable : Adam
 //
-// À faire :
-//  - fonction exigerRole(...roles) qui renvoie un middleware
-//  - répondre 403 si req.utilisateur.role n'est pas dans la liste
-//
-// (fichier vide pour le moment : le code sera écrit ici)
+// Exemple : router.get('/', authentifier, exigerRole('etudiant'), mesProjets)
+
+const exigerRole = (...roles) => {
+  return (req, res, next) => {
+    if (!req.utilisateur || !roles.includes(req.utilisateur.role)) {
+      return res.status(403).send({ message: "Accès refusé : vous n'avez pas le bon rôle" })
+    }
+    next()
+  }
+}
+
+module.exports = { exigerRole }
