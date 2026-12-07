@@ -112,11 +112,15 @@ npm install
 
 Première fois sur GitHub en équipe ? Lire **[GUIDE-GIT.md](GUIDE-GIT.md)** (pas à pas).
 
+Une branche par personne : `adam` et `pape-maguette`. On ne travaille pas directement sur `main` :
+le travail terminé y est regroupé par une *Pull Request* sur GitHub.
+
 ```bash
-git pull                      # récupérer le travail de l'autre avant de commencer
+git switch adam               # ou : git switch pape-maguette
+git pull origin main          # récupérer ce qui a été regroupé dans main
 git add .
 git commit -m "message clair"
-git push
+git push origin adam          # ou : git push origin pape-maguette
 ```
 
 Ne jamais envoyer le fichier `.env` sur GitHub (il est déjà dans `.gitignore`).
