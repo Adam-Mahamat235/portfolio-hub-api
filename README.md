@@ -19,7 +19,7 @@ portfolio-hub-api/
 ├── app.js                  point d'entrée du serveur
 ├── seed.js                 données de démonstration
 ├── package.json
-├── .env.example            modèle du fichier .env
+├── .env                    à créer soi-même (jamais sur GitHub)
 ├── config/
 │   └── connectdb.js        connexion MongoDB
 ├── models/                 schémas Mongoose
@@ -97,7 +97,14 @@ cd portfolio-hub-api
 npm install
 ```
 
-1. Copier `.env.example` en `.env` et mettre votre lien MongoDB Atlas et un `JWT_SECRET`.
+1. Créer à la racine un fichier `.env` avec ce contenu (mettre votre lien MongoDB Atlas) :
+
+   ```
+   MONGODB_URI=mongodb+srv://UTILISATEUR:MOT_DE_PASSE@cluster0.xxxxx.mongodb.net/portfolio-hub-api?retryWrites=true&w=majority
+   JWT_SECRET=une_longue_phrase_secrete_au_hasard
+   JWT_DUREE=8h
+   PORT=5000
+   ```
 2. Remplir la base : `npm run seed`
 3. Lancer le serveur : `npm run dev` (adresse : `http://localhost:5000/api`)
 
