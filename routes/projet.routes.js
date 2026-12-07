@@ -1,13 +1,21 @@
 // routes/projet.routes.js
 // Rôle : déclarer les routes : projets de l'étudiant connecté
 // Responsable : Adam
-//
-// À faire :
-//  - POST /api/projets  [étudiant]
-//  - GET /api/projets  [étudiant]
-//  - GET /api/projets/:id  [étudiant]
-//  - PUT /api/projets/:id  [étudiant]
-//  - DELETE /api/projets/:id  [étudiant]
-//  - protéger avec authentifier et exigerRole(...) selon le rôle indiqué entre crochets
-//
-// (fichier vide pour le moment : le code sera écrit ici)
+
+const express = require('express')
+const { creer, mesProjets, detail, modifier, supprimer } = require('../controllers/projet.controller')
+const { authentifier } = require('../middlewares/authentification')
+const { exigerRole } = require('../middlewares/roles')
+
+const router = express.Router()
+
+// Toutes ces routes : étudiant connecté uniquement (sinon 401 ou 403)
+router.use(authentifier, exigerRole('etudiant'))
+
+router.post('/', creer)
+router.get('/', mesProjets)
+router.get('/:id', detail)
+router.put('/:id', modifier)
+router.delete('/:id', supprimer)
+
+module.exports = router
