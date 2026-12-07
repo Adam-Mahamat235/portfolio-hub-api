@@ -51,42 +51,75 @@ Ce fichier reste **sur votre PC** : il n'est jamais envoyé sur GitHub.
 
 ---
 
-## Chaque jour : les 4 commandes à retenir
+## Les branches : une pour chacun
 
-**Avant de commencer à travailler** — récupérer le travail de l'autre :
+Le dépôt a 3 branches :
+
+| Branche | Pour qui | Rôle |
+|---|---|---|
+| `main` | les deux | la version propre et complète du projet (celle qu'on rendra) |
+| `adam` | Adam | le travail d'Adam |
+| `pape-maguette` | Pape Maguette | le travail de Pape Maguette |
+
+**On ne travaille jamais directement sur `main`.** Chacun travaille sur sa branche,
+puis on regroupe le travail dans `main` avec une *Pull Request* (voir plus bas).
+
+### Se placer sur sa branche (une seule fois, après le `git clone`)
 
 ```bash
-git pull
+git switch pape-maguette      # Adam : git switch adam
 ```
 
-**Après avoir travaillé** — envoyer son travail :
+En bas à gauche de VS Code, le nom de la branche s'affiche : vérifier que c'est bien la vôtre.
+
+---
+
+## Chaque jour : les commandes à retenir
+
+**Avant de commencer** — vérifier sa branche et récupérer ce qui a été ajouté dans `main` :
+
+```bash
+git switch pape-maguette      # Adam : git switch adam
+git pull origin main
+```
+
+**Après avoir travaillé** — envoyer son travail sur SA branche :
 
 ```bash
 git add .
 git commit -m "Explique ce que tu as fait, ex : modèle favori terminé"
-git push
+git push origin pape-maguette # Adam : git push origin adam
 ```
 
-C'est tout. L'autre fera `git pull` pour récupérer vos changements.
+## Regrouper le travail dans `main` (Pull Request)
+
+Quand une partie est terminée et qu'elle fonctionne :
+
+1. Aller sur https://github.com/Adam-Mahamat235/portfolio-hub-api
+2. Cliquer sur **Pull requests › New pull request**.
+3. Choisir **base : `main`** ← **compare : votre branche**, puis **Create pull request**.
+4. L'autre regarde les changements, puis clique sur **Merge pull request › Confirm merge**.
+5. Ensuite, chacun récupère `main` dans sa branche : `git pull origin main`.
 
 ---
 
 ## Règles pour éviter les problèmes
 
-1. **Toujours faire `git pull` avant de commencer.**
-2. **Chacun travaille sur SES fichiers** (voir le tableau « Répartition des tâches » du `README.md`
+1. **Toujours vérifier qu'on est sur SA branche** (en bas à gauche de VS Code).
+2. **Toujours faire `git pull origin main` avant de commencer.**
+3. **Chacun travaille sur SES fichiers** (voir le tableau « Répartition des tâches » du `README.md`
    et la ligne « Responsable » en haut de chaque fichier).
    Si vous devez modifier un fichier de l'autre, prévenez-le d'abord.
-3. **Envoyer souvent** (`add`, `commit`, `push`) : par exemple à la fin de chaque fichier terminé.
-4. **Ne jamais envoyer le fichier `.env`** (il est déjà bloqué par `.gitignore`).
+4. **Envoyer souvent** (`add`, `commit`, `push`) : par exemple à la fin de chaque fichier terminé.
+5. **Ne jamais envoyer le fichier `.env`** (il est déjà bloqué par `.gitignore`).
 
 ## Si `git push` est refusé
 
-Message du type *rejected* ou *fetch first* : l'autre a envoyé du travail entre-temps. Taper :
+Message du type *rejected* ou *fetch first* : il y a sur GitHub du travail que vous n'avez pas encore. Taper :
 
 ```bash
-git pull
-git push
+git pull origin pape-maguette # Adam : git pull origin adam
+git push origin pape-maguette # Adam : git push origin adam
 ```
 
 Si `git pull` affiche **CONFLICT** : vous avez tous les deux modifié les mêmes lignes.
@@ -96,7 +129,7 @@ Ouvrir le fichier indiqué dans VS Code, choisir la bonne version
 ```bash
 git add .
 git commit -m "Conflit réglé"
-git push
+git push origin pape-maguette # Adam : git push origin adam
 ```
 
 En cas de doute : ne rien forcer, et demander à l'autre avant de continuer.
