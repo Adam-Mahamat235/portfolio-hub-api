@@ -110,6 +110,8 @@ npm install
 
 ## Travailler à deux avec Git
 
+Première fois sur GitHub en équipe ? Lire **[GUIDE-GIT.md](GUIDE-GIT.md)** (pas à pas).
+
 ```bash
 git pull                      # récupérer le travail de l'autre avant de commencer
 git add .
