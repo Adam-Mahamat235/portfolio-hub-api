@@ -8,6 +8,8 @@ const connectDB = require('./config/connectdb')
 
 const authRoutes = require('./routes/auth.routes')
 const projetRoutes = require('./routes/projet.routes')
+const etudiantRoutes = require('./routes/etudiant.routes')
+const { routeIntrouvable, gererErreurs } = require('./middlewares/erreurs')
 
 const app = express()
 
@@ -23,28 +25,17 @@ app.get('/api', (req, res) => {
 // Routes
 app.use('/api/auth', authRoutes)
 app.use('/api/projets', projetRoutes)
+app.use('/api/etudiants', etudiantRoutes)
 // Les autres routes seront ajoutées ici au fur et à mesure :
 // app.use('/api/profil', require('./routes/profil.routes'))
 // app.use('/api/parcours', require('./routes/parcours.routes'))
-// app.use('/api/etudiants', require('./routes/etudiant.routes'))
 // app.use('/api/statistiques', require('./routes/vue.routes'))
 // app.use('/api/favoris', require('./routes/favori.routes'))
 // app.use('/api/messages', require('./routes/message.routes'))
 
-// Adresse inconnue -> 404
-// (sera remplacé par middlewares/erreurs.js de Pape Maguette quand il sera prêt)
-app.use((req, res) => {
-  res.status(404).send({ message: `Route introuvable : ${req.method} ${req.originalUrl}` })
-})
-
-// Erreurs non prévues (ex : JSON mal écrit dans Postman -> 400)
-app.use((error, req, res, next) => {
-  if (error.type === 'entity.parse.failed') {
-    return res.status(400).send({ message: 'Le corps de la requête n\'est pas un JSON valide' })
-  }
-  console.error(error)
-  res.status(500).send({ message: 'Erreur du serveur' })
-})
+// Adresse inconnue -> 404, puis gestion centrale des erreurs
+app.use(routeIntrouvable)
+app.use(gererErreurs)
 
 // Démarrer le serveur après la connexion à la base
 const PORT = process.env.PORT || 5000

@@ -1,12 +1,20 @@
 // routes/etudiant.routes.js
 // Rôle : déclarer les routes : consultation et recherche des profils par le recruteur
 // Responsable : Pape Maguette
-//
-// À faire :
-//  - GET /api/etudiants?q=&competence=&niveau=&ville=  [recruteur]
-//  - GET /api/etudiants/:id  [recruteur]
-//  - GET /api/etudiants/:id/projets  [recruteur]
-//  - GET /api/etudiants/:id/projets/:projetId  [recruteur]
-//  - protéger avec authentifier et exigerRole(...) selon le rôle indiqué entre crochets
-//
-// (fichier vide pour le moment : le code sera écrit ici)
+
+const express = require('express')
+const { rechercher, voirProfil, projetsDe, detailProjet } = require('../controllers/etudiant.controller')
+const { authentifier } = require('../middlewares/authentification')
+const { exigerRole } = require('../middlewares/roles')
+
+const router = express.Router()
+
+// Toutes ces routes : recruteur connecté uniquement (sinon 401 ou 403)
+router.use(authentifier, exigerRole('recruteur'))
+
+router.get('/', rechercher)
+router.get('/:id', voirProfil)
+router.get('/:id/projets', projetsDe)
+router.get('/:id/projets/:projetId', detailProjet)
+
+module.exports = router
