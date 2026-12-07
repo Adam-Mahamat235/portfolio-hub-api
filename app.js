@@ -7,6 +7,7 @@ const cors = require('cors')
 const connectDB = require('./config/connectdb')
 
 const authRoutes = require('./routes/auth.routes')
+const projetRoutes = require('./routes/projet.routes')
 
 const app = express()
 
@@ -21,10 +22,10 @@ app.get('/api', (req, res) => {
 
 // Routes
 app.use('/api/auth', authRoutes)
+app.use('/api/projets', projetRoutes)
 // Les autres routes seront ajoutées ici au fur et à mesure :
 // app.use('/api/profil', require('./routes/profil.routes'))
 // app.use('/api/parcours', require('./routes/parcours.routes'))
-// app.use('/api/projets', require('./routes/projet.routes'))
 // app.use('/api/etudiants', require('./routes/etudiant.routes'))
 // app.use('/api/statistiques', require('./routes/vue.routes'))
 // app.use('/api/favoris', require('./routes/favori.routes'))
