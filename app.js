@@ -9,6 +9,8 @@ const connectDB = require('./config/connectdb')
 const authRoutes = require('./routes/auth.routes')
 const projetRoutes = require('./routes/projet.routes')
 const etudiantRoutes = require('./routes/etudiant.routes')
+const messageRoutes = require('./routes/message.routes')
+const favoriRoutes = require('./routes/favori.routes')
 const { routeIntrouvable, gererErreurs } = require('./middlewares/erreurs')
 
 const app = express()
@@ -26,12 +28,13 @@ app.get('/api', (req, res) => {
 app.use('/api/auth', authRoutes)
 app.use('/api/projets', projetRoutes)
 app.use('/api/etudiants', etudiantRoutes)
+app.use('/api/messages', messageRoutes)
+app.use('/api/favoris', favoriRoutes)
+
 // Les autres routes seront ajoutées ici au fur et à mesure :
 // app.use('/api/profil', require('./routes/profil.routes'))
 // app.use('/api/parcours', require('./routes/parcours.routes'))
 // app.use('/api/statistiques', require('./routes/vue.routes'))
-// app.use('/api/favoris', require('./routes/favori.routes'))
-// app.use('/api/messages', require('./routes/message.routes'))
 
 // Adresse inconnue -> 404, puis gestion centrale des erreurs
 app.use(routeIntrouvable)
