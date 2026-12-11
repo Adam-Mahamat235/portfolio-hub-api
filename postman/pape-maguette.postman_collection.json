@@ -1,0 +1,111 @@
+{
+  "info": {
+    "name": "Portfolio Hub - Pape Maguette",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    { "key": "baseUrl", "value": "http://localhost:5000" },
+    { "key": "tokenRecruteur", "value": "" },
+    { "key": "tokenEtudiant", "value": "" },
+    { "key": "etudiantId", "value": "" },
+    { "key": "projetId", "value": "" },
+    { "key": "favoriId", "value": "" },
+    { "key": "messageId", "value": "" }
+  ],
+  "item": [
+    {
+      "name": "01 Connexion recruteur",
+      "event": [{ "listen": "test", "script": { "type": "text/javascript", "exec": ["const r = pm.response.json(); pm.collectionVariables.set('tokenRecruteur', r.jeton || r.token)"] } }],
+      "request": { "method": "POST", "header": [{ "key": "Content-Type", "value": "application/json" }], "url": "{{baseUrl}}/api/auth/connexion", "body": { "mode": "raw", "raw": "{\"email\":\"recruteur1@ph.test\",\"motDePasse\":\"demo123\"}" } }
+    },
+    {
+      "name": "02 Connexion étudiant",
+      "event": [{ "listen": "test", "script": { "type": "text/javascript", "exec": ["const r = pm.response.json(); pm.collectionVariables.set('tokenEtudiant', r.jeton || r.token)"] } }],
+      "request": { "method": "POST", "header": [{ "key": "Content-Type", "value": "application/json" }], "url": "{{baseUrl}}/api/auth/connexion", "body": { "mode": "raw", "raw": "{\"email\":\"adam@ph.test\",\"motDePasse\":\"demo123\"}" } }
+    },
+    {
+      "name": "03 Lister tous les profils",
+      "request": { "method": "GET", "header": [], "url": "{{baseUrl}}/api/etudiants", "auth": { "type": "bearer", "bearer": [{ "key": "token", "value": "{{tokenRecruteur}}", "type": "string" }] } }
+    },
+    {
+      "name": "04 Rechercher par mot-clé (Adam)",
+      "event": [{ "listen": "test", "script": { "type": "text/javascript", "exec": ["const liste = pm.response.json(); if (liste.length) pm.collectionVariables.set('etudiantId', liste[0]._id)"] } }],
+      "request": { "method": "GET", "header": [], "url": "{{baseUrl}}/api/etudiants?q=adam", "auth": { "type": "bearer", "bearer": [{ "key": "token", "value": "{{tokenRecruteur}}", "type": "string" }] } }
+    },
+    {
+      "name": "05 Filtrer par compétence",
+      "request": { "method": "GET", "header": [], "url": "{{baseUrl}}/api/etudiants?competence=react", "auth": { "type": "bearer", "bearer": [{ "key": "token", "value": "{{tokenRecruteur}}", "type": "string" }] } }
+    },
+    {
+      "name": "06 Filtrer par ville et niveau",
+      "request": { "method": "GET", "header": [], "url": "{{baseUrl}}/api/etudiants?ville=dakar&niveau=stage", "auth": { "type": "bearer", "bearer": [{ "key": "token", "value": "{{tokenRecruteur}}", "type": "string" }] } }
+    },
+    {
+      "name": "07 Voir le portfolio d'un étudiant",
+      "event": [{ "listen": "test", "script": { "type": "text/javascript", "exec": ["const p = pm.response.json(); if (p.projets && p.projets.length) pm.collectionVariables.set('projetId', p.projets[0]._id)"] } }],
+      "request": { "method": "GET", "header": [], "url": "{{baseUrl}}/api/etudiants/{{etudiantId}}", "auth": { "type": "bearer", "bearer": [{ "key": "token", "value": "{{tokenRecruteur}}", "type": "string" }] } }
+    },
+    {
+      "name": "08 Projets d'un étudiant",
+      "request": { "method": "GET", "header": [], "url": "{{baseUrl}}/api/etudiants/{{etudiantId}}/projets", "auth": { "type": "bearer", "bearer": [{ "key": "token", "value": "{{tokenRecruteur}}", "type": "string" }] } }
+    },
+    {
+      "name": "09 Détail d'un projet",
+      "request": { "method": "GET", "header": [], "url": "{{baseUrl}}/api/etudiants/{{etudiantId}}/projets/{{projetId}}", "auth": { "type": "bearer", "bearer": [{ "key": "token", "value": "{{tokenRecruteur}}", "type": "string" }] } }
+    },
+    {
+      "name": "10 Ajouter un profil en favori (201)",
+      "event": [{ "listen": "test", "script": { "type": "text/javascript", "exec": ["const f = pm.response.json(); if (f._id) pm.collectionVariables.set('favoriId', f._id)"] } }],
+      "request": { "method": "POST", "header": [{ "key": "Content-Type", "value": "application/json" }], "url": "{{baseUrl}}/api/favoris", "auth": { "type": "bearer", "bearer": [{ "key": "token", "value": "{{tokenRecruteur}}", "type": "string" }] }, "body": { "mode": "raw", "raw": "{\"type\":\"profil\",\"cible\":\"{{etudiantId}}\"}" } }
+    },
+    {
+      "name": "11 Ajouter le même favori (409)",
+      "request": { "method": "POST", "header": [{ "key": "Content-Type", "value": "application/json" }], "url": "{{baseUrl}}/api/favoris", "auth": { "type": "bearer", "bearer": [{ "key": "token", "value": "{{tokenRecruteur}}", "type": "string" }] }, "body": { "mode": "raw", "raw": "{\"type\":\"profil\",\"cible\":\"{{etudiantId}}\"}" } }
+    },
+    {
+      "name": "12 Ajouter un projet en favori",
+      "request": { "method": "POST", "header": [{ "key": "Content-Type", "value": "application/json" }], "url": "{{baseUrl}}/api/favoris", "auth": { "type": "bearer", "bearer": [{ "key": "token", "value": "{{tokenRecruteur}}", "type": "string" }] }, "body": { "mode": "raw", "raw": "{\"type\":\"projet\",\"cible\":\"{{projetId}}\"}" } }
+    },
+    {
+      "name": "13 Lister mes favoris",
+      "request": { "method": "GET", "header": [], "url": "{{baseUrl}}/api/favoris", "auth": { "type": "bearer", "bearer": [{ "key": "token", "value": "{{tokenRecruteur}}", "type": "string" }] } }
+    },
+    {
+      "name": "14 Retirer un favori (204)",
+      "request": { "method": "DELETE", "header": [], "url": "{{baseUrl}}/api/favoris/{{favoriId}}", "auth": { "type": "bearer", "bearer": [{ "key": "token", "value": "{{tokenRecruteur}}", "type": "string" }] } }
+    },
+    {
+      "name": "15 Envoyer un message (201)",
+      "event": [{ "listen": "test", "script": { "type": "text/javascript", "exec": ["const m = pm.response.json(); if (m._id) pm.collectionVariables.set('messageId', m._id)"] } }],
+      "request": { "method": "POST", "header": [{ "key": "Content-Type", "value": "application/json" }], "url": "{{baseUrl}}/api/messages", "auth": { "type": "bearer", "bearer": [{ "key": "token", "value": "{{tokenRecruteur}}", "type": "string" }] }, "body": { "mode": "raw", "raw": "{\"etudiant\":\"{{etudiantId}}\",\"type\":\"entretien\",\"contenu\":\"Bonjour, seriez-vous disponible pour un entretien lundi ?\"}" } }
+    },
+    {
+      "name": "16 Messages envoyés (recruteur)",
+      "request": { "method": "GET", "header": [], "url": "{{baseUrl}}/api/messages", "auth": { "type": "bearer", "bearer": [{ "key": "token", "value": "{{tokenRecruteur}}", "type": "string" }] } }
+    },
+    {
+      "name": "17 Messages reçus (étudiant)",
+      "request": { "method": "GET", "header": [], "url": "{{baseUrl}}/api/messages", "auth": { "type": "bearer", "bearer": [{ "key": "token", "value": "{{tokenEtudiant}}", "type": "string" }] } }
+    },
+    {
+      "name": "18 Répondre à un message (étudiant)",
+      "request": { "method": "PUT", "header": [{ "key": "Content-Type", "value": "application/json" }], "url": "{{baseUrl}}/api/messages/{{messageId}}/reponse", "auth": { "type": "bearer", "bearer": [{ "key": "token", "value": "{{tokenEtudiant}}", "type": "string" }] }, "body": { "mode": "raw", "raw": "{\"statut\":\"accepté\",\"reponse\":\"Avec plaisir, lundi me convient.\"}" } }
+    },
+    {
+      "name": "19 Erreur 401 : sans jeton",
+      "request": { "method": "GET", "header": [], "url": "{{baseUrl}}/api/etudiants" }
+    },
+    {
+      "name": "20 Erreur 403 : étudiant sur route recruteur",
+      "request": { "method": "GET", "header": [], "url": "{{baseUrl}}/api/etudiants", "auth": { "type": "bearer", "bearer": [{ "key": "token", "value": "{{tokenEtudiant}}", "type": "string" }] } }
+    },
+    {
+      "name": "21 Erreur 400 : champs manquants",
+      "request": { "method": "POST", "header": [{ "key": "Content-Type", "value": "application/json" }], "url": "{{baseUrl}}/api/favoris", "auth": { "type": "bearer", "bearer": [{ "key": "token", "value": "{{tokenRecruteur}}", "type": "string" }] }, "body": { "mode": "raw", "raw": "{}" } }
+    },
+    {
+      "name": "22 Erreur 404 : étudiant inexistant",
+      "request": { "method": "GET", "header": [], "url": "{{baseUrl}}/api/etudiants/64b000000000000000000000", "auth": { "type": "bearer", "bearer": [{ "key": "token", "value": "{{tokenRecruteur}}", "type": "string" }] } }
+    }
+  ]
+}
