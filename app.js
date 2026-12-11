@@ -8,6 +8,9 @@ const connectDB = require('./config/connectdb')
 
 const authRoutes = require('./routes/auth.routes')
 const projetRoutes = require('./routes/projet.routes')
+const profilRoutes = require('./routes/profil.routes')
+const parcoursRoutes = require('./routes/parcours.routes')
+const vueRoutes = require('./routes/vue.routes')
 
 const app = express()
 
@@ -23,11 +26,11 @@ app.get('/api', (req, res) => {
 // Routes
 app.use('/api/auth', authRoutes)
 app.use('/api/projets', projetRoutes)
+app.use('/api/profil', profilRoutes)
+app.use('/api/parcours', parcoursRoutes)
+app.use('/api/statistiques', vueRoutes)
 // Les autres routes seront ajoutées ici au fur et à mesure :
-// app.use('/api/profil', require('./routes/profil.routes'))
-// app.use('/api/parcours', require('./routes/parcours.routes'))
 // app.use('/api/etudiants', require('./routes/etudiant.routes'))
-// app.use('/api/statistiques', require('./routes/vue.routes'))
 // app.use('/api/favoris', require('./routes/favori.routes'))
 // app.use('/api/messages', require('./routes/message.routes'))
 
