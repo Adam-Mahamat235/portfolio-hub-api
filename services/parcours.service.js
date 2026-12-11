@@ -4,14 +4,7 @@
 
 const mongoose = require('mongoose')
 const Utilisateur = require('../models/utilisateur.model')
-
-// Créer une erreur avec un code HTTP
-// (sera remplacé par utils/erreur.js de Pape Maguette quand il sera prêt)
-const erreur = (statut, message) => {
-  const e = new Error(message)
-  e.statut = statut
-  return e
-}
+const { erreur } = require('../utils/erreur')
 
 // Les 3 sections du parcours et les champs autorisés dans chacune
 const SECTIONS = {

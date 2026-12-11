@@ -5,14 +5,8 @@
 const mongoose = require('mongoose')
 const Projet = require('../models/projet.model')
 const Vue = require('../models/vue.model')
-
-// Créer une erreur avec un code HTTP
-// (sera remplacé par utils/erreur.js de Pape Maguette quand il sera prêt)
-const erreur = (statut, message) => {
-  const e = new Error(message)
-  e.statut = statut
-  return e
-}
+const Favori = require('../models/favori.model')
+const { erreur } = require('../utils/erreur')
 
 // Champs que l'étudiant a le droit d'envoyer
 const CHAMPS = ['titre', 'resume', 'description', 'technologies', 'categorie', 'statut', 'dateDebut', 'dateFin', 'lienGithub', 'lienDemo']
@@ -71,10 +65,9 @@ const modifier = async (id, etudiantId, donnees) => {
 const supprimer = async (id, etudiantId) => {
   const projet = await trouverMien(id, etudiantId)
   await projet.deleteOne()
-  // Supprimer aussi les vues liées à ce projet
+  // Supprimer aussi les vues et les favoris liés à ce projet
   await Vue.deleteMany({ projet: projet._id })
-  // À ajouter quand le modèle favori de Pape Maguette sera prêt :
-  // await Favori.deleteMany({ type: 'projet', cible: projet._id })
+  await Favori.deleteMany({ type: 'projet', cible: projet._id })
 }
 
 module.exports = { creer, mesProjets, detail, modifier, supprimer }

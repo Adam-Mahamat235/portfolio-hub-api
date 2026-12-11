@@ -5,7 +5,7 @@
 const mongoose = require('mongoose')
 const Utilisateur = require('../models/utilisateur.model')
 const Projet = require('../models/projet.model')
-const Vue = require('../models/vue.model')
+const vueService = require('./vue.service')
 const { erreur } = require('../utils/erreur')
 
 // Empêcher les caractères spéciaux d'une recherche d'être pris pour une expression régulière
@@ -47,7 +47,7 @@ const rechercher = async ({ q, competence, niveau, ville }) => {
 // GET /api/etudiants/:id  (enregistre une vue du profil)
 const voirProfil = async (id, recruteurId) => {
   const etudiant = await trouverEtudiant(id)
-  await Vue.create({ recruteur: recruteurId, etudiant: etudiant._id, projet: null })
+  await vueService.enregistrer(recruteurId, etudiant._id, null)
   const projets = await Projet.find({ etudiant: etudiant._id }).sort({ createdAt: -1 })
   return { ...etudiant.toJSON(), projets }
 }
@@ -68,7 +68,7 @@ const detailProjet = async (id, projetId, recruteurId) => {
   if (!projet) {
     throw erreur(404, 'Projet introuvable')
   }
-  await Vue.create({ recruteur: recruteurId, etudiant: etudiant._id, projet: projet._id })
+  await vueService.enregistrer(recruteurId, etudiant._id, projet._id)
   return projet
 }
 

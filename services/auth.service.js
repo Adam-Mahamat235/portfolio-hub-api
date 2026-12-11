@@ -5,14 +5,7 @@
 const bcrypt = require('bcryptjs')
 const Utilisateur = require('../models/utilisateur.model')
 const { creerJeton } = require('../utils/jeton')
-
-// Créer une erreur avec un code HTTP
-// (sera remplacé par utils/erreur.js de Pape Maguette quand il sera prêt)
-const erreur = (statut, message) => {
-  const e = new Error(message)
-  e.statut = statut
-  return e
-}
+const { erreur } = require('../utils/erreur')
 
 // POST /api/auth/inscription
 const inscrire = async (donnees) => {

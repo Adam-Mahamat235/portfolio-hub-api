@@ -4,14 +4,7 @@
 
 const bcrypt = require('bcryptjs')
 const Utilisateur = require('../models/utilisateur.model')
-
-// Créer une erreur avec un code HTTP
-// (sera remplacé par utils/erreur.js de Pape Maguette quand il sera prêt)
-const erreur = (statut, message) => {
-  const e = new Error(message)
-  e.statut = statut
-  return e
-}
+const { erreur } = require('../utils/erreur')
 
 // Champs du profil que l'étudiant peut modifier
 // (pas l'email, le rôle ni le mot de passe : ils ont leurs propres règles)

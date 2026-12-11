@@ -5,6 +5,7 @@
 const mongoose = require('mongoose')
 const Vue = require('../models/vue.model')
 const Projet = require('../models/projet.model')
+const Favori = require('../models/favori.model')
 
 // Enregistrer une consultation (à appeler quand un recruteur ouvre un profil ou un projet)
 // Utilisée par le module "etudiant" de Pape Maguette.
@@ -35,8 +36,7 @@ const statistiques = async (etudiantId) => {
   const recruteurs = await Vue.distinct('recruteur', { etudiant: id })
 
   // Nombre de fois où mon profil ou mes projets ont été mis en favori
-  // (on lit directement la collection "favoris" du module de Pape Maguette)
-  const misEnFavori = await mongoose.connection.db.collection('favoris').countDocuments({
+  const misEnFavori = await Favori.countDocuments({
     $or: [
       { type: 'profil', cible: id },
       { type: 'projet', cible: { $in: idsProjets } },

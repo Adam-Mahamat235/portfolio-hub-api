@@ -103,7 +103,7 @@ const lancer = async () => {
 
   // 5. Favoris
   await Favori.insertMany([
-    { recruteur: recruteur1._id, type: 'profil', cible: adam._id },
+    { recruteur: recruteur2._id, type: 'profil', cible: adam._id },
     { recruteur: recruteur1._id, type: 'projet', cible: p3._id },
     { recruteur: recruteur2._id, type: 'profil', cible: awa._id },
   ])
