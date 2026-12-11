@@ -4,6 +4,12 @@
 
 const mongoose = require('mongoose')
 
+// Un lien doit commencer par http:// ou https://
+const lienValide = {
+  validator: (valeur) => !valeur || /^https?:\/\/\S+$/.test(valeur),
+  message: 'Le lien doit commencer par http:// ou https://',
+}
+
 // ----- Parcours (ajout n°1) : sous-documents -----
 const experienceSchema = new mongoose.Schema({
   poste: { type: String, required: [true, 'Le poste est obligatoire'], trim: true },
@@ -26,7 +32,7 @@ const certificatSchema = new mongoose.Schema({
   nom: { type: String, required: [true, 'Le nom du certificat est obligatoire'], trim: true },
   organisme: { type: String, trim: true },
   date: { type: String },
-  lien: { type: String, trim: true },
+  lien: { type: String, trim: true, validate: lienValide },
 })
 
 const langueSchema = new mongoose.Schema(
@@ -71,8 +77,8 @@ const utilisateurSchema = new mongoose.Schema(
       type: String,
       enum: { values: ['aucune', 'stage', 'emploi'], message: 'Niveau : aucune, stage ou emploi' },
     },
-    lienGithub: { type: String, trim: true },
-    lienLinkedin: { type: String, trim: true },
+    lienGithub: { type: String, trim: true, validate: lienValide },
+    lienLinkedin: { type: String, trim: true, validate: lienValide },
     photo: { type: String }, // image en base64
 
     // Parcours (ajout n°1)
